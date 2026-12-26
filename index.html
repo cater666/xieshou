@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>携首 · 让每一个字，都有你的温度</title>
+<meta name="description" content="携首：个性化手写文字生成与排版工具。上传你的字体与纸张，生成自然的手写图片。">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M46 6C34 14 20 30 14 50l-3 9 9-3C40 50 54 34 58 14l1-7z' fill='%23493B32'/%3E%3Ccircle cx='24' cy='42' r='3.4' fill='%23F8F5EF'/%3E%3C/svg%3E">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M46 6C34 14 20 30 14 50l-3 9 9-3C40 50 54 34 58 14l1-7z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M46 12C38 24 28 38 18 50" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="25" cy="41" r="3" fill="currentColor"/></svg>
+    <div class="brand-text"><h1>携首</h1><p>让每一个字，都有你的温度</p></div>
+  </div>
+  <nav class="top-actions">
+    <button data-action="new-project">新建项目</button>
+    <button data-action="open-projects">我的作品</button>
+    <button data-action="open-fonts">字体管理</button>
+    <button data-action="open-papers">图纸管理</button>
+    <button data-action="open-tutorials">使用教程</button>
+    <button data-action="open-settings">设置</button>
+    <button class="primary" data-action="open-export">导出图片</button>
+  </nav>
+</header>
+
+<main id="workbench">
+  <aside id="panel" aria-label="参数面板">
+    <div id="panel-scroll"></div>
+    <div id="panel-resizer" title="拖动调整面板宽度"></div>
+  </aside>
+
+  <section id="stage" aria-label="实时预览">
+    <div id="stage-toolbar">
+      <div class="tool-group">
+        <button data-action="zoom-out" title="缩小">−</button>
+        <span id="zoom-label">100%</span>
+        <button data-action="zoom-in" title="放大">+</button>
+        <button data-action="zoom-fit">适应窗口</button>
+        <button data-action="zoom-100">100%</button>
+        <button data-action="fullscreen">全屏预览</button>
+      </div>
+      <div class="tool-group">
+        <button data-action="undo" title="撤销">↩ 撤销</button>
+        <button data-action="redo" title="重做">↪ 重做</button>
+        <button data-action="reroll-all">重新随机</button>
+        <button data-action="toggle-lock" id="lock-btn">锁定随机</button>
+      </div>
+      <div class="tool-group">
+        <button data-action="page-prev">上一页</button>
+        <label class="page-jump"><input id="page-input" type="number" min="1" value="1"> / <span id="page-total">1</span></label>
+        <button data-action="page-next">下一页</button>
+        <button class="primary" data-action="open-export">导出</button>
+      </div>
+    </div>
+    <div id="canvas-wrap">
+      <canvas id="preview"></canvas>
+      <div id="empty-overlay" hidden></div>
+    </div>
+    <div id="thumbs" aria-label="页面缩略图"></div>
+    <div id="statusbar"><span id="status-text">就绪</span><span id="save-text"></span></div>
+  </section>
+</main>
+
+<div id="modal-root"></div>
+<div id="toast-root" aria-live="polite"></div>
+<input type="file" id="hidden-file" hidden>
+
+<script src="js/utils.js"></script>
+<script src="js/store.js"></script>
+<script src="js/parsers.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/exporters.js"></script>
+<script src="js/glyphs.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
